@@ -3,6 +3,7 @@ help: "\n &8<b>></b> <#00BFFF><b><gradient:#00BFFF:#007BFF>ServerLinksZ</gradien
 linkCommand: "&7-> <click:OPEN_URL:'%url%'><hover:show_text:'&7%url%'><u>%name%</u></hover></click> &r&7<-"
 rejoinHint: "<#E9D502>⚠ Для обновления Ссылок Сервера требуется перезайти на сервер!"
 moreConfigOptionsHint: "<#E9D502>⚠ Для более точной настройки плагина, перейдите в файл config.yml!"
+linkReloadError: "&cНе удалось перезагрузить ссылки. Неверные URL: "
 invalidUrlError: "&cСсылка недействительна!"
 urlProtocolError: "&cСсылка должна начинаться с 'http://' или 'https://'!"
 versionMsg: "&7Вы используете версию <#00BFFF>%version%&7"

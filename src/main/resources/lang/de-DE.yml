@@ -3,6 +3,7 @@ help: "\n &8<b>></b> <#00BFFF><b><gradient:#00BFFF:#007BFF>ServerLinksZ</gradien
 linkCommand: "&7-> <click:OPEN_URL:'%url%'><hover:show_text:'&7%url%'><u>%name%</u></hover></click> &r&7<-"
 rejoinHint: "<#E9D502>⚠ Um die Serverlinks zu aktualisieren, bitte den Server neu betreten!"
 moreConfigOptionsHint: "<#E9D502>⚠ Für mehr Konfigurationsoptionen, bitte die config.yml Datei benutzen!"
+linkReloadError: "&cNeuladen der Links fehlgeschlagen. Ungültige URLs: "
 invalidUrlError: "&cDie URL ist ungültig!"
 urlProtocolError: "&cDie URL muss mit 'http://' oder 'https://' beginnen!"
 versionMsg: "&7Du benutzt Version <#00BFFF>%version%&7"

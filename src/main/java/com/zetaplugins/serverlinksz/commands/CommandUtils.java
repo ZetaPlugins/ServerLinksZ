@@ -2,6 +2,7 @@ package com.zetaplugins.serverlinksz.commands;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.ConsoleCommandSender;
 import com.zetaplugins.serverlinksz.util.MessageUtils;
 
 import java.util.List;
@@ -9,6 +10,21 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class CommandUtils {
+    /** Returns true if the command should skip its success message and hints. */
+    public static boolean reportLinkErrors(CommandSender sender, List<String> invalidUrls) {
+        if (invalidUrls.isEmpty()) return false;
+
+        // The console already received the parser errors from LinkManager.
+        if (!(sender instanceof ConsoleCommandSender)) {
+            sender.sendMessage(MessageUtils.getAndFormatMsg(
+                    true,
+                    "linkReloadError",
+                    "&cLink reload failed. Invalid URLs: "
+            ).append(Component.text(String.join(", ", invalidUrls))));
+        }
+        return true;
+    }
+
     /**
      * Throws a usage error message to the sender.
      * @param sender Command sender

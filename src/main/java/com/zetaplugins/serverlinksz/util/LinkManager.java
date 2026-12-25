@@ -15,6 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import java.io.File;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -36,35 +37,43 @@ public class LinkManager {
      * Updates the links
      */
     public void updateLinks() {
+        updateLinksAndGetInvalidUrls();
+    }
+
+    /**
+     * @return the URLs that failed to parse, or an empty list on success
+     */
+    public List<String> updateLinksAndGetInvalidUrls() {
+        record PendingLink(String name, URI uri, String type) {}
+
         final FileConfiguration config = getLinksConfig();
+        List<PendingLink> pending = new ArrayList<>();
+        List<String> invalidUrls = new ArrayList<>();
 
-        clearLinks();
-
+        // Parse every URL before replacing the current server links.
         for (String key : config.getKeys(false)) {
             String name = config.getString(key + ".name");
             String url = config.getString(key + ".url");
             String type = config.getString(key + ".type");
             if (name == null || url == null) continue;
 
-            registerLink(name, url, type);
+            try {
+                pending.add(new PendingLink(name, new URI(url), type));
+            } catch (URISyntaxException e) {
+                invalidUrls.add(url);
+                logger.warning("Link reload failed. Invalid URL at '" + key + ".url' in links.yml: " + e.getMessage());
+            }
         }
-    }
 
-    /**
-     * Registers a link (does not update the config)
-     * @param name The name of the link
-     * @param url The URL of the link
-     */
-    private void registerLink(String name, String url, @Nullable String typeString) {
-        try {
-            URI uri = new URI(url);
-            ServerLinks.Type type = getLinkType(typeString);
-            if (type != null) serverLinks.addLink(type, uri);
-            else serverLinks.addLink(MessageUtils.formatMsg(name), uri);
-        } catch (URISyntaxException e) {
-            logger.warning("Invalid URL: " + url);
-            throw new RuntimeException(e);
+        if (!invalidUrls.isEmpty()) return invalidUrls;
+
+        clearLinks();
+        for (PendingLink link : pending) {
+            ServerLinks.Type type = getLinkType(link.type());
+            if (type != null) serverLinks.addLink(type, link.uri());
+            else serverLinks.addLink(MessageUtils.formatMsg(link.name()), link.uri());
         }
+        return List.of();
     }
 
     /**
@@ -90,6 +99,11 @@ public class LinkManager {
      * @param stringType The type of the link as a string
      */
     public void addLink(String key, String name, String url, boolean command, String stringType) {
+        addLinkAndGetInvalidUrls(key, name, url, command, stringType);
+    }
+
+    /** Adds the link and returns any URLs that prevented the server links from updating. */
+    public List<String> addLinkAndGetInvalidUrls(String key, String name, String url, boolean command, String stringType) {
         final FileConfiguration config = getLinksConfig();
         ServerLinks.Type type = getLinkType(stringType);
         String typeToSave = type != null ? type.toString() : "CUSTOM";
@@ -100,7 +114,7 @@ public class LinkManager {
         config.set(key + ".type", typeToSave);
 
         saveLinksConfig(config);
-        updateLinks();
+        return updateLinksAndGetInvalidUrls();
     }
 
     /**
@@ -108,10 +122,15 @@ public class LinkManager {
      * @param key The key of the link
      */
     public void removeLink(String key) {
+        removeLinkAndGetInvalidUrls(key);
+    }
+
+    /** Removes the link and returns any URLs that prevented the server links from updating. */
+    public List<String> removeLinkAndGetInvalidUrls(String key) {
         final FileConfiguration config = getLinksConfig();
         config.set(key, null);
         saveLinksConfig(config);
-        updateLinks();
+        return updateLinksAndGetInvalidUrls();
     }
 
     /**

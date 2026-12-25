@@ -6,6 +6,8 @@ import com.zetaplugins.serverlinksz.commands.CommandUtils;
 import com.zetaplugins.serverlinksz.commands.SubCommand;
 import com.zetaplugins.serverlinksz.util.MessageUtils;
 
+import java.util.List;
+
 public class RemoveSubCommand implements SubCommand {
     private final ServerLinksZ plugin;
 
@@ -41,7 +43,9 @@ public class RemoveSubCommand implements SubCommand {
             return false;
         }
 
-        plugin.getLinkManager().removeLink(id);
+        List<String> invalidUrls = plugin.getLinkManager().removeLinkAndGetInvalidUrls(id);
+        if (CommandUtils.reportLinkErrors(sender, invalidUrls)) return false;
+
         sender.sendMessage(MessageUtils.getAndFormatMsg(
                 true,
                 "removeLinkMsg",

@@ -6,6 +6,8 @@ import com.zetaplugins.serverlinksz.commands.CommandUtils;
 import com.zetaplugins.serverlinksz.commands.SubCommand;
 import com.zetaplugins.serverlinksz.util.MessageUtils;
 
+import java.util.List;
+
 public class ReloadSubCommand implements SubCommand {
     private final ServerLinksZ plugin;
 
@@ -24,7 +26,9 @@ public class ReloadSubCommand implements SubCommand {
 
         plugin.reloadConfig();
         plugin.getLanguageManager().reload();
-        plugin.getLinkManager().updateLinks();
+        List<String> invalidUrls = plugin.getLinkManager().updateLinksAndGetInvalidUrls();
+        if (CommandUtils.reportLinkErrors(sender, invalidUrls)) return false;
+
         sender.sendMessage(MessageUtils.getAndFormatMsg(
                 true,
                 "reloadMsg",
