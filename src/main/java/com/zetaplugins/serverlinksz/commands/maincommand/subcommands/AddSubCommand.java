@@ -8,6 +8,7 @@ import com.zetaplugins.serverlinksz.util.MessageUtils;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.List;
 
 public class AddSubCommand implements SubCommand {
     private final ServerLinksZ plugin;
@@ -46,7 +47,9 @@ public class AddSubCommand implements SubCommand {
             return false;
         }
 
-        plugin.getLinkManager().addLink(id, name, url, allowCommand, type);
+        List<String> invalidUrls = plugin.getLinkManager().addLinkAndGetInvalidUrls(id, name, url, allowCommand, type);
+        if (CommandUtils.reportLinkErrors(sender, invalidUrls)) return false;
+
         sender.sendMessage(MessageUtils.getAndFormatMsg(true, "addLinkMsg", "&7Successfully added link with id %id%!", new MessageUtils.Replaceable("%id%", id)));
         if (showHints) {
             sender.sendMessage(MessageUtils.getAndFormatMsg(false, "rejoinHint", "<#E9D502>⚠ To update the Serverlinks, please rejoin the server!"));

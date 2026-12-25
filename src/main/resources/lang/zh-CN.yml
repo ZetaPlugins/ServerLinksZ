@@ -3,6 +3,7 @@ help: "\n &8<b>></b> <#00BFFF><b><gradient:#00BFFF:#007BFF>ServerLinksZ</gradien
 linkCommand: "&7-> <click:OPEN_URL:'%url%'><hover:show_text:'&7%url%'><u>%name%</u></hover></click> &r&7<-"
 rejoinHint: "<#E9D502>⚠ 为了更新服务器链接列表，请您重新进入服务器"
 moreConfigOptionsHint: "<#E9D502>⚠ 有关更多配置选项，请参阅config.yml文件!"
+linkReloadError: "&c链接重载失败，无效网址："
 invalidUrlError: "&c无效的URL!"
 urlProtocolError: "&cURL应该以 'http://' 或 'https://' 开头!"
 versionMsg: "&7你现在正使用 <#00BFFF>%version%&7版本"

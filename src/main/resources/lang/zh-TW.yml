@@ -3,6 +3,7 @@ help: "\n &8<b>></b> <#00BFFF><b><gradient:#00BFFF:#007BFF>ServerLinksZ</gradien
 linkCommand: "&7-> <click:OPEN_URL:'%url%'><hover:show_text:'&7%url%'><u>%name%</u></hover></click> &r&7<-"
 rejoinHint: "<#E9D502>⚠ 如要更新伺服器連結，請重新加入伺服器！"
 moreConfigOptionsHint: "<#E9D502>⚠ 如需更多設定選項，請參考 config.yml 檔案！"
+linkReloadError: "&c連結重新載入失敗，無效網址："
 invalidUrlError: "&c網址無效！"
 urlProtocolError: "&c網址必須以「http://」或「https://」開頭！"
 versionMsg: "&7你目前使用的是版本 <#00BFFF>%version%&7"
